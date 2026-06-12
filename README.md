@@ -70,9 +70,3 @@ Selection rule: take the maximum STQ row and use SQ/AQ from the same row.
   default large model + `raft-chairs.pth`, default large model +
   `raft-things.pth`, and small model + `raft-small.pth` + `--small`.
 - TrackNet + WAFT uses `waftv2-ckpts/dav2/zero-shot.pth`.
-
-## GitHub Authentication
-
-This directory is ready to become a public GitHub repository, but creating and
-pushing it requires GitHub account authentication. Use GitHub CLI browser/device
-login or an SSH key already added to the target account.
