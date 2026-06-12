@@ -1,0 +1,7 @@
+experiment	selected_setting	STQ	AQ	SQ	note
+Panoptic-DeepLab cloud training	initial_weight_ckpt-60000	NA	NA	NA	Training setup package records the formal train-only config and final checkpoint hashes.
+B1	ckpt-27000 AQ_B1audit	0.595357007453	0.498265130615	0.711368194451	Max-STQ row from actual B1 audit result table.
+B3_RAFT_things_large	raft-things.pth large + ckpt-26000 AQ_B1audit	0.686529890643	0.662102080222	0.711858948681	Legal RAFT large model + raft-things.pth combination.
+B3_RAFT_chairs_large	raft-chairs.pth large + ckpt-26000 AQ_B1audit	0.616962080707	0.534715774433	0.711858948681	Legal RAFT large model + raft-chairs.pth combination.
+B3_RAFT_small	raft-small.pth small + ckpt-26000 AQ_B1audit	0.664446008539	0.620190978960	0.711858948681	Legal RAFT small model + raft-small.pth + --small combination.
+TrackNet_WAFT_A2_dav2_zero_shot	waft_dav2_a2_zero_shot + ckpt-30000 effective_scale=0.0	0.690787443078	0.671786972993	0.710325312484	Actual maximum-STQ row from current TrackNet result table. The value corresponds to ckpt-30000.

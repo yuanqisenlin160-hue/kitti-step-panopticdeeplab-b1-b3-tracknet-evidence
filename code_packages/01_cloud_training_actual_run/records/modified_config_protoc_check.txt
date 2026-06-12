@@ -1,0 +1,2 @@
+protoc_encode_textproto_ok
+config_path	/home/liurufei/cloud_panopticdeeplab_formal_train_setup_20260611_221040/modified/resnet50_os32_formal_train_poly_adam_nosyncbn_20260611.textproto

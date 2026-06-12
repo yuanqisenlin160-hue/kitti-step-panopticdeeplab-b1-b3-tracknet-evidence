@@ -1,0 +1,62 @@
+Panoptic-DeepLab formal training config change note
+
+Purpose:
+Use the uploaded 01 training key code and create a new formal-training config
+that explicitly enables the training settings requested for the recording:
+poly learning-rate policy, Adam optimizer, and SyncBN disabled.
+
+Original config copied from:
+/home/liurufei/cloud_panopticdeeplab_formal_train_setup_20260611_221040/extracted/01_cloud_training_key_code/deeplab2/configs/kitti/panoptic_deeplab/resnet50_os32.textproto
+
+New config used for formal training:
+/home/liurufei/cloud_panopticdeeplab_formal_train_setup_20260611_221040/modified/resnet50_os32_formal_train_poly_adam_nosyncbn_20260611.textproto
+
+Fields explicitly set in trainer_options.solver_options:
+use_sync_batchnorm: false
+learning_policy: "poly"
+base_learning_rate: 0.00001
+poly_learning_power: 0.9
+poly_end_learning_rate: 0.0
+optimizer: "adam"
+training_number_of_steps: 30000
+
+Checkpoint retention explicitly set:
+num_checkpoints_to_keep: 5
+save_checkpoints_steps: 1000
+
+Train-only upload/launch requirement updated after user correction:
+Only the 10 train TFRecord shards are to be uploaded for formal training.
+Val TFRecord shards are not uploaded for this training run.
+The launch script checks train=10, val=0, test=0 before starting training.
+
+Initial checkpoint requirement:
+The launch script checks and uses the ckpt-60000 prefix from the re-downloaded
+Panoptic-DeepLab initial weight:
+/root/autodl-tmp/pdl_formal_train_inputs_20260611_221040/panopticdeeplab_initial_weight/resnet50_os32_panoptic_deeplab_cityscapes_crowd_trainfine/ckpt-60000
+
+ntfy progress:
+The launch script includes tokenless ntfy progress pushes to:
+https://ntfy.sh/deeplab2-kitti-step-formal-20260611-trainonly
+It sends training start, periodic progress with estimated remaining time, and
+finish/error messages.
+
+Official DeepLab2 proto/code basis checked locally:
+/home/liurufei/deeplab2_official_evidence_20260515_033916/deeplab2/trainer.proto
+  - SolverOptions has use_sync_batchnorm, learning_policy, optimizer.
+  - Defaults are use_sync_batchnorm=true, learning_policy='poly',
+    optimizer='adam'; this new config writes them explicitly.
+
+/home/liurufei/cloud_panopticdeeplab_formal_train_setup_20260611_221040/extracted/01_cloud_training_key_code/deeplab2/trainer/trainer.py
+  - _create_optimizer uses PolynomialDecay when learning_policy == 'poly'.
+  - _create_optimizer returns tf.keras.optimizers.Adam when optimizer == 'adam'.
+
+/home/liurufei/deeplab2_official_evidence_20260515_033916/deeplab2/model/deeplab.py
+  - DeepLab uses tf.keras.layers.experimental.SyncBatchNormalization when
+    use_sync_batchnorm is true.
+  - DeepLab uses standard tf.keras.layers.BatchNormalization when
+    use_sync_batchnorm is false.
+
+Validation:
+The new textproto was validated with protoc --encode against the official
+DeepLab2 config.proto. See:
+/home/liurufei/cloud_panopticdeeplab_formal_train_setup_20260611_221040/records/modified_config_protoc_check.txt

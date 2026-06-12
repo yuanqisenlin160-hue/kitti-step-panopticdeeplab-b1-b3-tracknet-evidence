@@ -1,0 +1,23 @@
+TrackNet + WAFT A2-dav2-zeroshot metric logic check
+
+Checked code paths:
+- Evaluation script actually invoked:
+  /home/liurufei/tracknet_waft_a2_dav2_zeroshot_eval_20260612_091000/scripts/evaluate_tracknet_waft_multi_a2_yesocc.py
+- STQ/SQ/AQ audit metric actually imported by that script:
+  /home/liurufei/tracknet_waft_a2_dav2_zeroshot_eval_20260612_091000/code/deeplab2/evaluation/segmentation_and_tracking_quality_kitti_step_19class_audit.py
+- Dataset metadata checked by that script:
+  /home/liurufei/tracknet_waft_a2_dav2_zeroshot_eval_20260612_091000/code/deeplab2/data/dataset.py
+
+Check conclusion:
+- The evaluation script requires KITTI-STEP num_classes=19 and ignore_label=255 before evaluation.
+- The evaluation script requires thing_classes=(11, 13) before evaluation.
+- SQ/IoU is computed by the audit metric as fixed KITTI-STEP 19-class mean IoU after masking GT void/ignore pixels. The ignore/void index is not averaged as a 20th class.
+- AQ is not treated as a 19-class mIoU. In this audit metric, GT void/ignore pixels are masked before AQ tube area, prediction tube area, intersection, and denominator accounting.
+- STQ is computed as sqrt(AQ * SQ), and the final selection script takes SQ/AQ from the same checkpoint row as the maximum STQ row.
+
+Original code package:
+- /home/liurufei/04_tracknet_waft_dav2_zeroshot_key_code.tar.gz was not modified.
+
+New copied/effective code:
+- /home/liurufei/tracknet_waft_a2_dav2_zeroshot_eval_20260612_091000/scripts/evaluate_tracknet_waft_multi_a2_yesocc.py
+- /home/liurufei/tracknet_waft_a2_dav2_zeroshot_eval_20260612_091000/code/deeplab2/evaluation/segmentation_and_tracking_quality_kitti_step_19class_audit.py

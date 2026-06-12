@@ -1,0 +1,15 @@
+Metric notes
+
+The saved evaluation tables report STQ, SQ, and AQ from actual audited local
+runs in this conversation. For B1, B3, and TrackNet, the selected result takes
+the maximum STQ row and uses SQ and AQ from that same row.
+
+SQ/IoU for KITTI-STEP is computed over 19 valid semantic classes after masking
+GT void/ignore. The void/ignore label is not used as a 20th averaged class.
+
+AQ is the STQ association term over non-crowd thing tubes. The audited metric
+masks GT void/ignore before AQ tube area, prediction tube area, intersection,
+and denominator accounting.
+
+This evidence package supports reproducibility checks. It should not be read as
+an absolute proof of all possible training or evaluation provenance.

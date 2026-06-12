@@ -1,0 +1,4 @@
+archive_key	source_url	note
+data_scene_flow	https://s3.eu-central-1.amazonaws.com/avg-kitti/data_scene_flow.zip	KITTI official Flow 2015 / stereo 2015 / scene flow 2015 data archive
+data_tracking_image_2	https://s3.eu-central-1.amazonaws.com/avg-kitti/data_tracking_image_2.zip	KITTI official tracking image_2 archive used by KITTI-STEP images link
+kitti_step_annotations	https://storage.googleapis.com/gresearch/tf-deeplab/data/kitti-step.tar.gz	KITTI-STEP official annotations archive

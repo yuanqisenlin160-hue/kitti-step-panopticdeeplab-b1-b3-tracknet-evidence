@@ -1,0 +1,38 @@
+TrackNet WAFT A2-dav2-zeroshot code/script record
+
+original_code_archive=/home/liurufei/04_tracknet_waft_dav2_zeroshot_key_code.tar.gz
+extracted_04_root=/home/liurufei/tracknet_waft_a2_dav2_zeroshot_eval_20260612_091000/source_04
+actual_flow_generator=/home/liurufei/tracknet_waft_a2_dav2_zeroshot_eval_20260612_091000/scripts/generate_waft_flow_multi_a2.py
+actual_eval_runner=/home/liurufei/tracknet_waft_a2_dav2_zeroshot_eval_20260612_091000/scripts/run_tracknet_waft_a2_dav2_zeroshot_eval_20260612.sh
+actual_eval_script=/home/liurufei/tracknet_waft_a2_dav2_zeroshot_eval_20260612_091000/scripts/evaluate_tracknet_waft_multi_a2_yesocc.py
+actual_parse_script=/home/liurufei/tracknet_waft_a2_dav2_zeroshot_eval_20260612_091000/scripts/parse_tracknet_waft_a2_dav2_zeroshot_results_20260612.py
+actual_waft_runtime=/home/liurufei/tracknet_waft_a2_dav2_zeroshot_eval_20260612_091000/code/WAFT_official_runtime
+waft_runtime_patch_record=/home/liurufei/tracknet_waft_a2_dav2_zeroshot_eval_20260612_091000/records/waft_official_runtime_source_and_patch_record.txt
+
+generate_script_diff_from_04_begin
+--- /home/liurufei/tracknet_waft_a2_dav2_zeroshot_eval_20260612_091000/source_04/scripts/generate_waft_flow_multi_a2.py	2026-05-18 02:41:15.000000000 +0800
++++ /home/liurufei/tracknet_waft_a2_dav2_zeroshot_eval_20260612_091000/scripts/generate_waft_flow_multi_a2.py	2026-06-12 09:21:51.871722598 +0800
+@@ -13,8 +13,8 @@
+ import torch
+ 
+ 
+-ROOT = Path(__file__).resolve().parent
+-WAFT_ROOT = ROOT / "code" / "WAFT"
++RUN_ROOT = Path(__file__).resolve().parents[1]
++WAFT_ROOT = RUN_ROOT / "code" / "WAFT_official_runtime"
+ sys.path.insert(0, str(WAFT_ROOT))
+ 
+ from config.parser import json_to_args  # noqa: E402
+@@ -128,7 +128,7 @@
+         raise ValueError(f"Unknown combo {combo}. Expected one of {sorted(COMBOS)}")
+     spec = COMBOS[combo]
+     cfg_path = WAFT_ROOT / spec["cfg"]
+-    ckpt_path = ROOT / spec["ckpt"]
++    ckpt_path = RUN_ROOT / spec["ckpt"]
+     if not cfg_path.is_file():
+         raise FileNotFoundError(cfg_path)
+     if not ckpt_path.is_file():
+generate_script_diff_from_04_end
+
+metric_file_diff_from_04_begin
+metric_file_diff_from_04_end

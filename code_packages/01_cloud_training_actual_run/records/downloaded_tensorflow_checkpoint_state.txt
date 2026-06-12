@@ -1,0 +1,12 @@
+model_checkpoint_path: "ckpt-30000"
+all_model_checkpoint_paths: "ckpt-26000"
+all_model_checkpoint_paths: "ckpt-27000"
+all_model_checkpoint_paths: "ckpt-28000"
+all_model_checkpoint_paths: "ckpt-29000"
+all_model_checkpoint_paths: "ckpt-30000"
+all_model_checkpoint_timestamps: 1781204587.0928564
+all_model_checkpoint_timestamps: 1781204985.4583745
+all_model_checkpoint_timestamps: 1781205383.6988814
+all_model_checkpoint_timestamps: 1781205781.0684102
+all_model_checkpoint_timestamps: 1781206179.0328562
+last_preserved_timestamp: 1781194061.4800792

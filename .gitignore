@@ -1,0 +1,17 @@
+*.pyc
+__pycache__/
+.DS_Store
+
+# Large data and model files should be downloaded from official sources.
+*.pth
+*.ckpt
+*.data-00000-of-00001
+*.index
+*.tfrecord
+*.zip
+*.tar
+*.tar.gz
+!01_cloud_training_actual_run.tar.gz
+!02_b1_ioutracker_actual_run.tar.gz
+!03_b3_raft_actual_run.tar.gz
+!04_tracknet_waft_a2_dav2_zeroshot_actual_run.tar.gz

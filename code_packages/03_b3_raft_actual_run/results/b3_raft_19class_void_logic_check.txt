@@ -1,0 +1,19 @@
+B3 RAFT 19-class / void metric check
+
+Actual metric code: /home/liurufei/b3_raft_kitti_step_eval_20260612_074000/code/deeplab2/evaluation/segmentation_and_tracking_quality_kitti_step_19class_audit.py
+Actual tracker code: /home/liurufei/b3_raft_kitti_step_eval_20260612_074000/code/deeplab2/tracker/iou_tracker.py
+
+SQ/IoU:
+- KITTI-STEP dataset descriptor must have num_classes=19 and ignore_label=255.
+- The audit STQuality code maps GT void/ignore label 255 to the extra confusion-matrix row, removes GT void/ignore rows before IoU, and averages over fixed valid class ids 0..18.
+- SQ denominator is 19, not 20.
+
+AQ:
+- AQ is not a 19-class mIoU. It is the STQ association term over non-crowd thing tubes.
+- The actual audit metric masks GT void/ignore before AQ tube area, prediction tube area, intersection, and denominator accounting.
+- Thus GT void/ignore pixels do not create valid AQ tube statistics in this run.
+
+Selection:
+- For each RAFT combo, best checkpoint is selected by max STQ.
+- STQ, SQ, and AQ are always reported from the same row.
+- The extra best-AQ legal-combo file also reports STQ/SQ/AQ from the same row.

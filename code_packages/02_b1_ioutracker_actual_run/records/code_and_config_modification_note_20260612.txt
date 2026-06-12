@@ -1,0 +1,44 @@
+B1 evaluation code/config modification note
+
+No original source archive/checkpoint/TFRecord file was modified.
+
+Original user-provided B1 archive:
+/home/liurufei/02_b1_ioutracker_key_code.tar.gz
+
+Full DeepLab2 code source copied from:
+/home/liurufei/cloud_panopticdeeplab_formal_train_setup_20260611_221040/payload/deeplab2
+
+Actual copied code root used by this B1 run:
+/home/liurufei/b1_ioutracker_eval_20260612_061000/code/deeplab2
+
+Actual B1 evaluation script copied from 02 and invoked:
+/home/liurufei/b1_ioutracker_eval_20260612_061000/scripts/evaluate_ioutracker_19class_from_02.py
+
+New scripts created for this run:
+/home/liurufei/b1_ioutracker_eval_20260612_061000/scripts/setup_b1_ioutracker_eval_20260612.py
+/home/liurufei/b1_ioutracker_eval_20260612_061000/scripts/run_export_raw_predictions_20260612.sh
+/home/liurufei/b1_ioutracker_eval_20260612_061000/scripts/run_ioutracker_19class_eval_20260612.sh
+/home/liurufei/b1_ioutracker_eval_20260612_061000/scripts/parse_b1_ioutracker_results_20260612.py
+
+Copied-code Python 3.8 compatibility patch:
+/home/liurufei/b1_ioutracker_eval_20260612_061000/code/deeplab2/model/pixel_encoder/moat.py
+/home/liurufei/b1_ioutracker_eval_20260612_061000/code/deeplab2/model/layers/moat_blocks.py
+/home/liurufei/b1_ioutracker_eval_20260612_061000/code/deeplab2/data/build_ade20k_data.py
+Reason: local deeplab2 Python is 3.8; these copied files used list[int]/dict[str,...] annotations. Added from __future__ import annotations.
+
+Copied-code raw-export-only patch:
+/home/liurufei/b1_ioutracker_eval_20260612_061000/code/deeplab2/trainer/evaluator.py
+Reason: B1 final STQ/SQ/AQ is computed by the IoUTracker 19-class audit script. For checkpoints 27000-30000, raw export skips DeepLab2 built-in AP/PQ metric finalization after raw PNGs are saved.
+
+Generated config files actually invoked by raw export:
+/home/liurufei/b1_ioutracker_eval_20260612_061000/configs/b1_ioutracker_export_ckpt_26000.textproto
+/home/liurufei/b1_ioutracker_eval_20260612_061000/configs/b1_ioutracker_export_ckpt_27000.textproto
+/home/liurufei/b1_ioutracker_eval_20260612_061000/configs/b1_ioutracker_export_ckpt_28000.textproto
+/home/liurufei/b1_ioutracker_eval_20260612_061000/configs/b1_ioutracker_export_ckpt_29000.textproto
+/home/liurufei/b1_ioutracker_eval_20260612_061000/configs/b1_ioutracker_export_ckpt_30000.textproto
+
+Metric logic result note:
+/home/liurufei/b1_ioutracker_eval_20260612_061000/results/b1_ioutracker_19class_void_logic_check.txt
+
+Final result explanation:
+/home/liurufei/b1_ioutracker_eval_20260612_061000/results/b1_ioutracker_final_result_explanation.txt

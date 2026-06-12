@@ -1,0 +1,6 @@
+source_type	url	note
+official_github_repo	https://github.com/google-research/deeplab2	DeepLab2 official GitHub repo
+official_motion_deeplab_doc	https://raw.githubusercontent.com/google-research/deeplab2/main/g3doc/projects/motion_deeplab.md	Saved as official_motion_deeplab.md
+official_kitti_config	https://raw.githubusercontent.com/google-research/deeplab2/main/configs/kitti/panoptic_deeplab/resnet50_os32.textproto	Saved as official_kitti_panoptic_deeplab_resnet50_os32.textproto
+official_panoptic_deeplab_doc	https://raw.githubusercontent.com/google-research/deeplab2/main/g3doc/projects/panoptic_deeplab.md	Saved as official_panoptic_deeplab.md
+initial_weight_archive	https://storage.googleapis.com/gresearch/tf-deeplab/checkpoint/resnet50_os32_panoptic_deeplab_cityscapes_crowd_trainfine.tar.gz	Official initial checkpoint for KITTI-STEP Panoptic-DeepLab single-frame baseline

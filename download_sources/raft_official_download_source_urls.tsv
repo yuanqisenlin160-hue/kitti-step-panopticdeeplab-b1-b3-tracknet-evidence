@@ -1,0 +1,4 @@
+source_type	url	note
+official_raft_github_repo	https://github.com/princeton-vl/RAFT	RAFT official GitHub repository
+official_download_models_sh_raw	https://raw.githubusercontent.com/princeton-vl/RAFT/master/download_models.sh	Saved as download_models.sh
+official_models_zip_from_script	https://dl.dropboxusercontent.com/s/4j4z58wuv8o0mfz/models.zip	URL from official download_models.sh line 2

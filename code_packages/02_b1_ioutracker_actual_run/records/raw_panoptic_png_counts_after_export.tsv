@@ -1,0 +1,6 @@
+checkpoint_step	raw_panoptic_dir	png_count
+26000	/home/liurufei/b1_ioutracker_eval_20260612_061000/raw_predictions/ckpt_26000/raw_panoptic	2981
+27000	/home/liurufei/b1_ioutracker_eval_20260612_061000/raw_predictions/ckpt_27000/raw_panoptic	2981
+28000	/home/liurufei/b1_ioutracker_eval_20260612_061000/raw_predictions/ckpt_28000/raw_panoptic	2981
+29000	/home/liurufei/b1_ioutracker_eval_20260612_061000/raw_predictions/ckpt_29000/raw_panoptic	2981
+30000	/home/liurufei/b1_ioutracker_eval_20260612_061000/raw_predictions/ckpt_30000/raw_panoptic	2981

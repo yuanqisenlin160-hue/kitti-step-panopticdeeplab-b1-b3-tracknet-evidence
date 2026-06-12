@@ -1,0 +1,30 @@
+waft_repo_url=https://github.com/princeton-vl/WAFT.git
+waft_commit=b152ff1cad1af8c185ee7b141997c48ff3334c87
+waft_submodule_status_begin
+ 94a96ac83c2446f15f9bdcfae23cad3c6a9d4988 thirdparty/dinov3 (94a96ac)
+waft_submodule_status_end
+waft_status_short_begin
+ M model/waft_a2.py
+waft_status_short_end
+waft_diff_begin
+diff --git a/model/waft_a2.py b/model/waft_a2.py
+index d3a37d9..9747bd6 100644
+--- a/model/waft_a2.py
++++ b/model/waft_a2.py
+@@ -66,7 +66,7 @@ class WAFTv2(nn.Module):
+             self.encoder = TwinsFeatureEncoder(frozen=True)
+             self.factor = 32
+         elif args.feature_encoder == 'dav2':
+-            self.encoder = DepthAnythingFeature(model_name="vits", pretrained=True, lvl=-3)
++            self.encoder = DepthAnythingFeature(model_name="vits", pretrained=False, lvl=-3)
+             self.factor = 112
+         elif args.feature_encoder == 'dinov3':
+             self.encoder = DinoV3Feature(model_name="vits", lvl=-3)
+@@ -175,4 +175,4 @@ class WAFTv2(nn.Module):
+         else:
+             output = {'flow': flow_predictions, 'info': info_predictions}    
+         
+-        return output
+\ No newline at end of file
++        return output
+waft_diff_end

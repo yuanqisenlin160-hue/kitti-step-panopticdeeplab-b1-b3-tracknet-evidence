@@ -1,0 +1,2 @@
+STQ	SQ	AQ	IoU	total_frames_evaluated	gt_root	pred_root	tracked_output_root
+0.595357007453	0.711368194451	0.498265130615	0.711368194451	2981	/home/liurufei/b1_ioutracker_eval_20260612_061000/gt_from_official_archive/kitti-step/panoptic_maps/val	/home/liurufei/b1_ioutracker_eval_20260612_061000/raw_predictions/ckpt_27000/raw_panoptic	/home/liurufei/b1_ioutracker_eval_20260612_061000/tracked_predictions/ckpt_27000

@@ -1,0 +1,124 @@
+# proto-file: deeplab2/config.proto
+# proto-message: ExperimentOptions
+# B1 Panoptic-DeepLab KITTI-STEP val raw prediction export config for checkpoint 27000.
+experiment_name: "b1_panopticdeeplab_ioutracker_export_ckpt_27000"
+model_options {
+  initial_checkpoint: ""
+  backbone {
+    name: "resnet50"
+    output_stride: 32
+  }
+  decoder {
+    feature_key: "res5"
+    decoder_channels: 256
+    aspp_channels: 256
+    atrous_rates: 3
+    atrous_rates: 6
+    atrous_rates: 9
+  }
+  panoptic_deeplab {
+    low_level {
+      feature_key: "res3"
+      channels_project: 64
+    }
+    low_level {
+      feature_key: "res2"
+      channels_project: 32
+    }
+    instance {
+      low_level_override {
+        feature_key: "res3"
+        channels_project: 32
+      }
+      low_level_override {
+        feature_key: "res2"
+        channels_project: 16
+      }
+      instance_decoder_override {
+        feature_key: "res5"
+        decoder_channels: 128
+        atrous_rates: 3
+        atrous_rates: 6
+        atrous_rates: 9
+      }
+      center_head {
+        output_channels: 1
+        head_channels: 32
+      }
+      regression_head {
+        output_channels: 2
+        head_channels: 32
+      }
+    }
+    semantic_head {
+      output_channels: 19
+      head_channels: 256
+    }
+  }
+}
+trainer_options {
+  num_checkpoints_to_keep: 5
+  save_checkpoints_steps: 1000
+  save_summaries_steps: 500
+  steps_per_loop: 500
+  loss_options {
+    semantic_loss {
+      name: "softmax_cross_entropy"
+      weight: 1.0
+      top_k_percent: 0.2
+    }
+    center_loss {
+      name: "mse"
+      weight: 200
+    }
+    regression_loss {
+      name: "l1"
+      weight: 0.01
+    }
+  }
+  solver_options {
+    use_sync_batchnorm: false
+    base_learning_rate: 0.00001
+    training_number_of_steps: 30000
+  }
+}
+train_dataset_options {
+  dataset: "kitti_step"
+  file_pattern: "__NOT_USED_IN_EVAL_MODE__"
+  batch_size: 32
+  crop_size: 385
+  crop_size: 1249
+  min_resize_value: 0
+  max_resize_value: 0
+  augmentations {
+    min_scale_factor: 0.5
+    max_scale_factor: 2.0
+    scale_factor_step_size: 0.1
+  }
+  increase_small_instance_weights: true
+  small_instance_weight: 3.0
+}
+eval_dataset_options {
+  dataset: "kitti_step"
+  file_pattern: "/home/liurufei/kitti_step_train_val_tfrecord_evidence_20260611_213500/tfrecords/val-*.tfrecord"
+  batch_size: 1
+  crop_size: 385
+  crop_size: 1249
+  min_resize_value: 0
+  max_resize_value: 0
+  increase_small_instance_weights: true
+  small_instance_weight: 3.0
+}
+evaluator_options {
+  eval_steps: -1
+  continuous_eval_timeout: 10000
+  stuff_area_limit: 0
+  center_score_threshold: 0.1
+  nms_kernel: 13
+  save_predictions: false
+  override_save_dir: "/home/liurufei/b1_ioutracker_eval_20260612_061000/raw_predictions/ckpt_27000"
+  save_raw_predictions: true
+  raw_panoptic_format: "three_channel_png"
+  convert_raw_to_eval_ids: false
+  merge_semantic_and_instance_with_tf_op: false
+}

@@ -1,0 +1,7 @@
+filename	url	expected_size_bytes
+data_tracking_image_2.zip	https://s3.eu-central-1.amazonaws.com/avg-kitti/data_tracking_image_2.zip	15813146295
+kitti-step.tar.gz	https://storage.googleapis.com/gresearch/tf-deeplab/data/kitti-step.tar.gz	77061115
+data_scene_flow.zip	https://s3.eu-central-1.amazonaws.com/avg-kitti/data_scene_flow.zip	1681488619
+data_scene_flow_calib.zip	https://s3.eu-central-1.amazonaws.com/avg-kitti/data_scene_flow_calib.zip	1631055
+data_scene_flow_multiview.zip	https://s3.eu-central-1.amazonaws.com/avg-kitti/data_scene_flow_multiview.zip	13433318588
+devkit_scene_flow.zip	https://s3.eu-central-1.amazonaws.com/avg-kitti/devkit_scene_flow.zip	2181292

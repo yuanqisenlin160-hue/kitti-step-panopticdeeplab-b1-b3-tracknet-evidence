@@ -1,0 +1,18 @@
+TrackNet + WAFT A2-dav2-zeroshot evaluation
+
+Input setting:
+- Panoptic-DeepLab raw per-frame val predictions are evaluated for five checkpoints.
+- TrackNet uses WAFT A2-dav2-zeroshot optical flow and forward-backward occlusion maps for mask propagation.
+- WAFT weight: waftv2-ckpts/dav2/zero-shot.pth.
+
+Metric logic:
+- SQ/IoU: KITTI-STEP fixed 19 valid semantic classes, GT void/ignore masked, denominator=19.
+- AQ: STQ association term over non-crowd thing tubes; GT void/ignore is masked before AQ accounting.
+- STQ: sqrt(AQ * SQ), selected from the same checkpoint row.
+
+Selection rule:
+- 取 STQ 最大值及其对应 SQ/AQ 作为 TrackNet 算法分割和跟踪效果。
+
+All five-checkpoint results TSV: /home/liurufei/tracknet_waft_a2_dav2_zeroshot_eval_20260612_091000/results/tracknet_waft_a2_dav2_zeroshot_all_5checkpoint_results.tsv
+All five-checkpoint full metrics JSON: /home/liurufei/tracknet_waft_a2_dav2_zeroshot_eval_20260612_091000/results/tracknet_waft_a2_dav2_zeroshot_all_5checkpoint_full_metrics.json
+Best STQ checkpoint TSV: /home/liurufei/tracknet_waft_a2_dav2_zeroshot_eval_20260612_091000/results/tracknet_waft_a2_dav2_zeroshot_best_stq_checkpoint_result.tsv

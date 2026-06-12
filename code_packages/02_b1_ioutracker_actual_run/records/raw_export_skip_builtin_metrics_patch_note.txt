@@ -1,0 +1,5 @@
+Raw export built-in metric skip patch applied only to this copied eval code tree.
+Reason: B1 final metric is computed by scripts/evaluate_ioutracker_19class_from_02.py; DeepLab2 built-in AP/PQ/STQ eval_end is not target output and was spending time after raw PNG export.
+Patched copied file: /home/liurufei/b1_ioutracker_eval_20260612_061000/code/deeplab2/trainer/evaluator.py
+Patched copied run script: /home/liurufei/b1_ioutracker_eval_20260612_061000/scripts/run_export_raw_predictions_20260612.sh
+No original source file or 02 archive file was modified.

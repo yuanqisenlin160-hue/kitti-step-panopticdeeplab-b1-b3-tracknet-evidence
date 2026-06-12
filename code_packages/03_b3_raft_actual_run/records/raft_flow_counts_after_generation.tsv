@@ -1,0 +1,4 @@
+combo	flow_forward_count	occ_forward_count	expected_pairs	status
+raft_chairs_large	2972	2972	2972	OK
+raft_things_large	2972	2972	2972	OK
+raft_small_small	2972	2972	2972	OK
